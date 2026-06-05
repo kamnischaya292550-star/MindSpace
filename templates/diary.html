@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diary</title>
+     <link rel="stylesheet" href="styles.css">
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+     <link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+</head>
+<style>
+    body{background-color:rgb(194, 137, 248);}
+    h1{text-align: center;
+       color: white;
+       font-size: 100px;
+       margin-top: 20px;
+       font-family: 'Arial Black';}
+    .diary-card{background-color: white;
+       max-width: 600px;
+       margin: 20px auto;
+       padding: 40px;
+       height: 70vh;
+       border-radius: 20px;
+       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+       font-size: 18px;
+       flex: 0 0 100vw;
+       box-sizing: border-box;
+       scroll-snap-align: start;
+       display: flex;
+       flex-direction: column;
+       align-items: center;
+       gap: 20px;}
+    .diary-datetime{color: #e42cc9;
+       font-weight: bold;
+       margin-bottom: 10px;
+       font-family:'MV Boli', 'Itim', cursive;
+       font-size: 25px;}
+    .story-box{background-color: #fba7fb;
+       padding: 10px;
+       border-radius: 8px;
+       font-size: 20px;
+       color: rgb(145, 42, 189);}
+    .diary-story{margin: 0 auto;
+       max-width: 500px;
+       font-family:'MV Boli', 'Itim', cursive;
+       font-size: 30px;}
+    .diary-container{display: flex;
+       flex-direction: row;
+       overflow-x: auto;
+       gap: 100px;
+       padding: 0;
+       width: 100vw;
+       scroll-behavior: smooth;
+       scroll-snap-type: x mandatory;}
+    .diary-container::webkit-scrollbar{display: none;}
+    .backh{position: absolute;
+       top: 40px;
+       left: 27px;
+       background-color: white;
+       padding: 10px 20px;
+       border-radius: 8px;}
+    .back-link{color: rgb(145, 42, 189);
+       text-decoration: none;
+       font-size: 25px;}
+</style>
+<body>
+    <h1>Diary</h1>
+    <div class="backh"><a href="/" class="back-link">Back</a></div>
+    <div class="diary-container">
+
+    {% if journeys %}
+        {% for entry in journeys %}
+        <div class="diary-card">
+            <p class="diary-datetime">Date & Time: {{ entry.data_datetime }}</p>
+          <div class="story-box">
+            <p class="diary-story">{{ entry.story }}</p>
+          </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No diary entries yet.</p>
+    {% endif %}
+    </div>
+</body>
+</html>

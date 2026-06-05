@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<style>
+    body{background-color:rgb(194, 137, 248)}
+    h1{text-align: center;
+       color: white;
+       font-size: 80px;
+       margin-top: 20px;}
+    .custom-form{
+       background-color: rgb(255, 255, 255);
+       max-width: 600px;
+       margin: 20px auto;
+       padding: 30px;
+       border-radius: 12px;
+       box-shadow: 0 6px 18px rgba(0,0,0,0.14);
+       display: flex;
+       flex-direction: column;
+       gap: 10px;
+       font-size: 30px;}
+    .EU-form, .PW-form{
+       width: 94%;
+       padding: 12px 15px;}
+    .SM-button{
+        background-color: rgb(135, 66, 199);
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 7px;
+        font-size: 20px;
+        width:90%;
+        margin: auto;}
+    .su-button, .home-button{
+        background-color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: auto;
+        width: 150px;
+        padding: 10px 20px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        font-size: 14px;
+        margin-top: 12px;}
+    .su-button a, .home-button a{text-decoration: none;
+        color: #9b0dba;}
+    .WC-lable{text-align: center;
+        font-size: 40px;
+        color:#9b0dba;}
+</style>
+<body>
+    <h1>Login</h1>
+    <form action ="/login" method="post" class="custom-form">
+       <lable class="WC-lable">Welcome Back!</lable>
+       <lable>Username</lable>
+       <input type="text" name="username" placeholder="Enter Username" required class="EU-form">
+       <lable>Password</lable>
+       <input type="password" name="password" placeholder="Enter Password" required class="PW-form">
+       <button type="submit" class="SM-button">Login</button>
+    </form>
+    <button class="su-button"><a href="/sign-up">Sign Up</a></button>
+    <button class="home-button"><a href="/">Back to Home</a></button>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="TH">
+<head> 
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MindSpace-YourJournay</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<style>
+    body {background-color: rgb(194, 137, 248);}
+    h1 {color: rgb(255, 255, 255); 
+        text-align: center; 
+        font-size: 125px;
+        margin: 20px 0 0 0;
+        line-height: 1.05;
+        font-family: 'Arial Black';
+        font-weight: bold;}
+    p {color: rgb(243, 233, 221); 
+        text-align: center; 
+        font-size: 40px;
+        margin: 30px 0 0 0;
+        line-height: 1.5;
+        font-family: 'Comic Sans MS';}
+    .menu-box{display: block; 
+        background-color: rgb(255, 255, 255); 
+        color: #9f0bc1;  
+        width: 300px; 
+        padding: 12px; 
+        border-radius: 10px; 
+        text-decoration: none; 
+        text-align: center; 
+        box-shadow: 0 8px 10px rgb(147, 34, 188); 
+        font-size: 60px;
+        font-family: 'MV Boli';}
+    .menu-container {display: flex; 
+        justify-content:center; 
+        gap: 70px; 
+        margin-top: 100px;
+        transition: 0.2s;
+        :hover{transform: translateY(-5px);}}
+    .acc-container {position: absolute;
+        top: 20px;
+        right: 20px;
+        display: flex;
+        gap: 6px;
+        box-shadow: 0 8px 10px rgb(147, 34, 188);
+        font-family: 'MV Boli';
+        transition: 0.2s;
+        :hover{transform: translateY(-5px);}}
+    .acc-box {display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: white;
+        color: #9f0bc1;
+        width: 170px;
+        height: 40px;
+        padding: 10px 6px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-size: 20px;}
+</style>
+
+<body>
+    <h1>MindSpace</h1>
+
+    {% if user_name %}
+    <p class="welcome-text">Let's Write Your Journey, {{user_name}} !</p>
+    {% endif %}
+        {% if not user_name %}
+        <p class="welcome-text"> Let's Write Your Journey!</p>
+        {% endif %}
+
+    <div class="menu-container">
+    <a href="/profile" class="menu-box">
+        <h3>Profile</h3>
+    </a>
+    <a href="/journey" class="menu-box">
+       <h3>Journey</h3>
+    </a>
+    <a href="/diary" class="menu-box">
+       <h3>Diary</h3>
+    </a>
+    </div>
+
+    <div class="acc-container">
+    {% if user_name %}
+    <a href="/profile" class="acc-box">
+        <h3>{{ user_name }}</h3>
+    </a>
+    {% else %}
+    <a href="/login" class="acc-box">
+        <h3>Login/Sign Up</h3>
+    </a>
+    {% endif %}
+    </div>
+
+</body>
+</html>
